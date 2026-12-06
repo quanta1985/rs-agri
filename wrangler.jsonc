@@ -1,0 +1,13 @@
+// Cloudflare Workers deploy (static assets only, no adapter).
+// Without this file "wrangler deploy" auto-configures Astro with @astrojs/cloudflare,
+// whose workerd prerender cannot read labs/ from disk and the build fails.
+// GitHub Pages (base /rs-agri) is unaffected: this build overrides SITE_BASE / SITE_URL.
+{
+  "name": "rs-agri",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "build": {
+    "command": "SITE_BASE=/ SITE_URL=https://rs-agri.quantrananh-humg.workers.dev npm run build"
+  },
+  "assets": { "directory": "./dist" }
+}
